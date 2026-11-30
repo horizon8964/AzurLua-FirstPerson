@@ -1,0 +1,19 @@
+{
+  "schema": 1,
+  "version": "0.1.2",
+  "date": "2026-11-29",
+  "result": "PASS",
+  "tests": [
+    "existing first-person ownership, moving-follow, eye position, model preservation, menu/restoration and callback regression",
+    "merged controller: independent F7/F9 and custom chords, isolated shared action revisions, focus/typing, cold/stale startup and scene transitions",
+    "optional auto-hide follows first person, supports manual override and restores previous manual HUD choice",
+    "camera and HUD restoration both attempted when either cleanup fails",
+    "production HUD rendering/ownership fixture and failed startup does not dispose standalone handler",
+    "exact final ZIP import/update and config.ui.json validation",
+    "offline local migration: existing camera values preserved, HUD preferences namespaced and old module archived; installed bytes match ZIP"
+  ],
+  "skipped": [
+    "merged live play verification: game exited before replacement; no game restart requested"
+  ],
+  "compatibility": "Chinese client; HUD renderer was live verified before merging; other layouts unverified"
+}

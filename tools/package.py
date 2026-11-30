@@ -5,6 +5,6 @@ if dest.exists():raise RuntimeError('Refusing to overwrite '+name)
 with zipfile.ZipFile(dest,'w',zipfile.ZIP_DEFLATED,compresslevel=9)as z:
  for f in sorted(folder.rglob('*')):
   if f.is_file():
-   if f.suffix.lower()not in {'.lua','.ini','.md'}and f.name!='LICENSE':raise RuntimeError('Unexpected payload '+str(f))
+   if f.suffix.lower()not in {'.lua','.ini','.md'}and f.name!='LICENSE'and f.relative_to(folder).as_posix()!='config.ui.json':raise RuntimeError('Unexpected payload '+str(f))
    z.write(f,mid+'/'+f.relative_to(folder).as_posix())
 (out/'SHA256SUMS.txt').write_text(hashlib.sha256(dest.read_bytes()).hexdigest()+'  '+name+'\n',encoding='ascii')
