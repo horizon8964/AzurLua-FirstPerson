@@ -1,0 +1,115 @@
+{
+  "schema": 1,
+  "title": "第一人称视角",
+  "description": "F7 切换视角，F9 显示／隐藏 HUD，两者均可自定义。可选择进入第一人称时自动隐藏 HUD；菜单继续正常显示。",
+  "fields": [
+    {
+      "key": "fov",
+      "type": "number",
+      "label": "视野（FOV）",
+      "group": "相机",
+      "min": 50,
+      "max": 110,
+      "step": 1,
+      "default": 75
+    },
+    {
+      "key": "height_offset",
+      "type": "number",
+      "label": "眼位高度偏移",
+      "min": -0.3,
+      "max": 0.5,
+      "step": 0.01,
+      "default": 0.12
+    },
+    {
+      "key": "forward_offset",
+      "type": "number",
+      "label": "水平前移",
+      "min": -0.2,
+      "max": 0.3,
+      "step": 0.01,
+      "default": 0.16
+    },
+    {
+      "key": "stable_head",
+      "type": "checkbox",
+      "label": "稳定头部机位",
+      "default": true
+    },
+    {
+      "key": "hotkey",
+      "type": "hotkey",
+      "label": "切换第一／第三人称",
+      "group": "快捷键",
+      "default": {
+        "key": 118,
+        "control": false,
+        "alt": false,
+        "shift": false
+      }
+    },
+    {
+      "key": "hud_hotkey",
+      "type": "hotkey",
+      "label": "显示／隐藏 HUD",
+      "group": "HUD 隐藏",
+      "default": {
+        "key": 120,
+        "control": false,
+        "alt": false,
+        "shift": false
+      }
+    },
+    {
+      "key": "hud_auto_hide",
+      "type": "checkbox",
+      "label": "进入第一人称时自动隐藏 HUD",
+      "default": false
+    },
+    {
+      "key": "hud_hide_world_markers",
+      "type": "checkbox",
+      "label": "同时隐藏世界标记、名字与血条",
+      "default": true
+    },
+    {
+      "key": "hud_hide_on_start",
+      "type": "checkbox",
+      "label": "启用模组时自动隐藏 HUD",
+      "default": false
+    }
+  ],
+  "actions": [
+    {
+      "id": "apply",
+      "label": "进入第一人称",
+      "values": {
+        "action": "apply"
+      }
+    },
+    {
+      "id": "restore",
+      "label": "还原第三人称",
+      "save_fields": false,
+      "values": {
+        "action": "restore"
+      }
+    },
+    {
+      "id": "hud_hide",
+      "label": "隐藏 HUD",
+      "values": {
+        "action": "hud_hide"
+      }
+    },
+    {
+      "id": "hud_show",
+      "label": "恢复 HUD",
+      "save_fields": false,
+      "values": {
+        "action": "hud_show"
+      }
+    }
+  ]
+}

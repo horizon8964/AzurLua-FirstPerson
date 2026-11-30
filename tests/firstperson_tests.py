@@ -1,6 +1,6 @@
 import pathlib,subprocess,time
 import os
-loader=pathlib.Path(os.environ["AZURLUA_LOADER_ROOT"]).resolve()
+loader=pathlib.Path(os.environ['AZURLUA_LOADER_ROOT']).resolve()
 p=pathlib.Path(__file__).resolve().parents[1]
 root=p/'build'/('firstperson-tests-'+str(time.time_ns()))
 d=root/'mods/probe';d.mkdir(parents=True);(root/'runtime').mkdir()
@@ -17,6 +17,9 @@ function a.update(ctx,options)assert(ctx.world_ready());a.updates=a.updates+1;re
 function a.stop()a.stops=a.stops+1 end
 return a''')
 (d/'input.lua').write_text('return {focused=function()return true end,typing=function()return false end}')
+for name in ('hud','hud_hotkey'):
+ (d/(name+'.lua')).write_bytes((p/'mod'/(name+'.lua')).read_bytes())
+(d/'hud_adapter.lua').write_text('local a={};function a.start()end;function a.configure(_,h)a.hidden=h end;function a.status()return{a.hidden,0}end;function a.stop()a.hidden=false end;return a')
 (d/'main.lua').write_text(r'''
 return {on_start=function(ctx)
  local data={x=1};local writes=0
